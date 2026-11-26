@@ -4,9 +4,8 @@ import Product from "../models/product.js";
 
 const seedProducts = async () => {
   try {
-    await mongoose.connect(
-      "mongodb+srv://ghulamabbas:ghulamabbas@shopit.wkd8107.mongodb.net/shopit-v2?retryWrites=true&w=majority"
-    );
+    // Read the database address from the environment, never from the code
+    await mongoose.connect(process.env.DB_URI);
 
     await Product.deleteMany();
     console.log("Products are deleted");
